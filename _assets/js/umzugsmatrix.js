@@ -32,12 +32,13 @@
   var mode = 'received'; // or 'sent'
   var year = slider.value;
 
+  // what the chart currently shows; the controls go back to this if loading fails
+  var shown = {year: year, mode: mode};
+
   var lastLayout; // store layout between updates
   var nameByIndex = [];
   var colorByIndex = [];
 
-  var neighborhoods; // loaded once
-  var yearData = {}; // parsed data per year
   var requestId = 0; // to ignore responses that arrive out of order
 
   var tooltip = d3.select('body').append('div')
@@ -73,30 +74,60 @@
   }
 
   /**
-   * Loads the Ortsteile with their areas (once)
+   * Wraps a loader so that every key is only requested once: callers that
+   * arrive while the request is still running wait for it, later ones get the
+   * result right away. Failed requests are not kept, so they can be retried.
+   *
+   * @param {function} load function(key, callback(error, result))
+   * @return {function} function(key, callback(error, result))
    */
-  function loadNeighborhoods(callback) {
-    if (neighborhoods) {
-      return callback(null, neighborhoods);
-    }
+  function once(load) {
+    var results = {};
+    var waiting = {};
 
-    d3.text(neighborhoodsUrl, function(error, text) {
-      if (error) {
-        return callback(error);
+    return function(key, callback) {
+      if (key in results) {
+        return callback(null, results[key]);
       }
 
-      neighborhoods = d3.csv.parse(text);
-      callback(null, neighborhoods);
-    });
+      if (key in waiting) {
+        return waiting[key].push(callback);
+      }
+
+      waiting[key] = [callback];
+
+      load(key, function(error, result) {
+        var callbacks = waiting[key];
+        delete waiting[key];
+
+        if (!error) {
+          results[key] = result;
+        }
+
+        callbacks.forEach(function(callback) {
+          callback(error, result);
+        });
+      });
+    };
   }
+
+  /**
+   * Loads the Ortsteile with their areas
+   */
+  var loadNeighborhoods = once(function(key, callback) {
+    d3.text(neighborhoodsUrl, function(error, text) {
+      callback(error, error ? null : d3.csv.parse(text));
+    });
+  });
 
   /**
    * Turns the CSV of a year into the matrices the layout needs
    *
    * @param {string} text CSV, one row per Ortsteil, one column per target
+   * @param {array} neighborhoods the Ortsteile with their areas
    * @return {object} names, colors, sent (matrix as in the CSV) and received (its transposition)
    */
-  function parseYear(text) {
+  function parseYear(text, neighborhoods) {
     var rows = d3.csv.parseRows(text);
     var names = [];
     var colors = [];
@@ -137,27 +168,26 @@
   }
 
   /**
-   * Loads and parses the data of a year (once per year)
+   * Loads and parses the data of a year
    */
-  function loadYear(year, callback) {
-    if (yearData[year]) {
-      return callback(null, yearData[year]);
-    }
-
-    loadNeighborhoods(function(error) {
+  var loadYear = once(function(year, callback) {
+    loadNeighborhoods('stadtteile', function(error, neighborhoods) {
       if (error) {
         return callback(error);
       }
 
       d3.text(yearUrl + year + '.csv', function(error, text) {
-        if (error) {
-          return callback(error);
-        }
-
-        yearData[year] = parseYear(text);
-        callback(null, yearData[year]);
+        callback(error, error ? null : parseYear(text, neighborhoods));
       });
     });
+  });
+
+  /**
+   * Marks the button of the selected direction
+   */
+  function showMode() {
+    d3.select('#umzugsmatrix_received').classed('active', mode === 'received');
+    d3.select('#umzugsmatrix_sent').classed('active', mode === 'sent');
   }
 
   /**
@@ -174,12 +204,20 @@
 
       if (error) {
         console.error('Umzugsmatrix: Daten konnten nicht geladen werden', error);
+
+        // the chart did not change, so the controls must not change either
+        year = shown.year;
+        mode = shown.mode;
+        slider.value = year;
+        showYear();
+        showMode();
         return;
       }
 
+      shown = {year: year, mode: mode};
       nameByIndex = data.names;
       colorByIndex = data.colors;
-      updateChords(mode === 'sent' ? data.sent : data.received);
+      updateChords(mode === 'sent' ? data.sent : data.received, mode);
     });
   }
 
@@ -187,8 +225,9 @@
    * Create OR update a chord layout from a data matrix
    *
    * @param {array} matrix moves from the row to the column
+   * @param {string} matrixMode 'sent' or 'received', what the matrix contains
    */
-  function updateChords(matrix) {
+  function updateChords(matrix, matrixMode) {
 
     /* Compute chord layout. */
     var layout = getDefaultLayout(); // create a new layout object
@@ -357,7 +396,7 @@
 
             // matrix data is accessed directly to bypass confusing d3.js source/target-handling
             var count = matrix[d.index][other(p)];
-            var content = mode === 'sent' ?
+            var content = matrixMode === 'sent' ?
               nameByIndex[d.index] + ' nach ' + nameByIndex[other(p)] + ': ' + count :
               nameByIndex[other(p)] + ' nach ' + nameByIndex[d.index] + ': ' + count;
 
@@ -482,21 +521,18 @@
   });
 
   /* buttons for the direction of the moves */
-  function selectMode(newMode, button) {
-    d3.select('#umzugsmatrix_received').classed('active', false);
-    d3.select('#umzugsmatrix_sent').classed('active', false);
-    d3.select(button).classed('active', true);
-
+  function selectMode(newMode) {
     mode = newMode;
+    showMode();
     show();
   }
 
   d3.select('#umzugsmatrix_sent').on('click', function() {
-    selectMode('sent', this);
+    selectMode('sent');
   });
 
   d3.select('#umzugsmatrix_received').on('click', function() {
-    selectMode('received', this);
+    selectMode('received');
   });
 
   show();
