@@ -2,9 +2,6 @@
   <video id="{{ include.id }}" class="video-js vjs-big-play-centered" controls preload="none"
          poster="{% asset {{include.poster}} @path %}"
          data-setup='{"controls": true, "autoplay": false, "preload": "none", "fluid": true}'
- {% if include.iframe %}
- style="position: relative !important;"
- {% endif %}
   >
 
     {% if include.webm %}<source src="{% asset {{include.webm}} @path %}" type='video/webm' />{% endif %}
