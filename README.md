@@ -43,7 +43,12 @@ einundleipzig basiert auf folgenden Open Source Projekten:
 * [font awesome] - Nice Icons
 
 Visualisierungen bestehen aus einem Include in `_includes/visualizations/` (Markup und
-Styles) und einem Skript in `_assets/js/`, Daten liegen im Ordner `_assets/visualizations/`
+Styles) und einem Skript in `_assets/js/`, Daten liegen im Ordner `_assets/visualizations/`.
+
+Die Zeitleiste „Die Diskussion in den Medien“ (Lightbox auf `/was-ist-gentrifizierung/`)
+liest ihre Einträge aus `_assets/visualizations/timeline/medien.json` im
+[TimelineJS-Format](https://timeline.knightlab.com/docs/json-format.html). Die Bibliothek
+wird in `_pages/was-ist-gentrifizierung/timeline-embed.html` in einer festen Version geladen.
 
 ## Lokal entwickeln
 

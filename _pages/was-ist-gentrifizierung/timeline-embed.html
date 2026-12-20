@@ -1,0 +1,30 @@
+---
+layout: none
+---
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Der Hype um Leipzig - Die Diskussion in den Medien | {{ site.title }}</title>
+    <link type="text/css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@knight-lab/timelinejs@3.9.13/dist/css/timeline.css">
+    <style>
+      html, body, #timeline-embed {
+        height: 100%;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="timeline-embed"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@knight-lab/timelinejs@3.9.13/dist/js/timeline.js"></script>
+    <script>
+      new TL.Timeline('timeline-embed', '{% asset timeline/medien.json @path %}', {
+        language: 'de',
+        // the library would load its locale and font from cdn.knightlab.com otherwise
+        script_path: 'https://cdn.jsdelivr.net/npm/@knight-lab/timelinejs@3.9.13/dist/js/'
+      });
+    </script>
+  </body>
+</html>
