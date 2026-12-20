@@ -18,93 +18,10 @@
 
 <div id="mietkarte_legend" style="width: 100%;"></div>
 
-<div id="map_mietkarte" style="width: 100%; height: 700px;"></div>
+<div id="map_mietkarte" style="width: 100%; height: 700px;"
+     {% if include.schleussig %}data-lat="51.319444" data-lng="12.343056" data-zoom="14"
+     {% else %}data-lat="51.340333333333" data-lng="12.37475113" data-zoom="12"
+     {% endif %}data-neuvermietungen="{% asset mietkarte/neuvermietungen.csv @path %}"
+     data-bestandsmieten="{% asset mietkarte/bestandsmieten.csv @path %}"></div>
 
-<script type="text/javascript">
-	{% if include.schleussig %}
-	var map_mietkarte = L.map('map_mietkarte', {preferCanvas: true}).setView([51.319444, 12.343056], 14);
-	{% else %}
-	var map_mietkarte = L.map('map_mietkarte', {preferCanvas: true}).setView([51.340333333333, 12.37475113], 12);
-	{% endif %}
-
-	map_mietkarte.scrollWheelZoom.disable();
-
-	L.tileLayer(
-		'https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-		attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-		maxZoom: 19
-	}).addTo(map_mietkarte);
-
-	// Layer initialisieren
-	var neuvermietungen = L.layerGroup();
-	var bestandsmieten = L.layerGroup();
-
-	// define colors (colorbrewer)
-	var mietkarte_colors = d3.scale.quantize()
-		.range(colorbrewer.YlOrRd[5]);
-
-	// start the legend
-	var mietkarte_legend = d3.select('#mietkarte_legend')
-		.append('ul')
-		.attr('class', 'list-inline');
-
-	/**
-	 * Fuegt jeden Datenpunkt als Kreis mit Popup zu einem Layer hinzu
-	 *
-	 * @param {array} collection Zeilen der CSV-Datei
-	 * @param {L.LayerGroup} layer Ziel-Layer
-	 * @param {number} fillOpacity Deckkraft der Kreise
-	 */
-	function mietkarte_addPoints(collection, layer, fillOpacity) {
-		collection.forEach(function(d) {
-			var circleMarker = L.circleMarker([+d.lat, +d.lon], {
-				radius: 5,
-				stroke: true,
-				color: 'black',
-				weight: 1,
-				opacity: 1,
-				fillColor: mietkarte_colors(+d.europrom2),
-				fillOpacity: fillOpacity
-			});
-
-			circleMarker.bindPopup('<em>Erhobene Fläche:</em> ' + d.flaeche + 'm² <br> <em>Euro pro m² (Kaltmiete):</em> ' +  d3.format(".2f")(d.europrom2));
-
-			layer.addLayer(circleMarker);
-		});
-	}
-
-	// Standardansicht der Karte: Alle Infos auf einmal anzeigen
-	map_mietkarte.addLayer(neuvermietungen);
-	map_mietkarte.addLayer(bestandsmieten);
-
-	// Both files share one color scale, so it must be set before either is drawn
-	d3.queue()
-		.defer(d3.csv, "{% asset mietkarte/neuvermietungen.csv @path %}")
-		.defer(d3.csv, "{% asset mietkarte/bestandsmieten.csv @path %}")
-		.await(function(error, neuvermietungen_data, bestandsmieten_data) {
-			if (error) {
-				console.error('Mietkarte: Daten konnten nicht geladen werden', error);
-				return;
-			}
-
-			// Color Domain (Neuvermietungen, die Legende gilt fuer beide Layer)
-			mietkarte_colors.domain(d3.extent(neuvermietungen_data, function(d) { return +d.europrom2; }));
-
-			mietkarte_addPoints(neuvermietungen_data, neuvermietungen, 0.9);
-			mietkarte_addPoints(bestandsmieten_data, bestandsmieten, 0.8);
-
-			// Legend
-			mietkarte_legend.selectAll('li.key')
-				.data(mietkarte_colors.range())
-				.enter().append('li')
-				.attr('class', 'key')
-				.style('border-top-color', String)
-				.text(function(d) {
-					var mietkarte_r = mietkarte_colors.invertExtent(d);
-
-					// Round Number
-					return d3.format(".1f")(mietkarte_r[0]) + "0€";
-				});
-		});
-
-</script>
+<script src="{% asset mietkarte.js @path %}"></script>
