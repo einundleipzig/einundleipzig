@@ -1,4 +1,3 @@
-# don't exclude node_modules and exclude some custom files
 exclude:
   - "*.iml"
   - "LICENSE"
@@ -9,6 +8,7 @@ exclude:
   - "*.lock"
   - "script"
   - "vendor"
+  - "node_modules"
 
 # Build settings
 markdown: kramdown
