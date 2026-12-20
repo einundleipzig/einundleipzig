@@ -44,6 +44,10 @@ jobs:
           bundle exec jekyll build
         env:
           JEKYLL_ENV: production
+      - name: Check asset references
+        run: |
+          ruby script/check_assets.rb _site
+          du -sh _site
       - name: Upload artifact
         # Automatically uploads an artifact from the './_site' directory by default
         uses: actions/upload-pages-artifact@v5
