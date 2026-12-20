@@ -1,0 +1,36 @@
+/*-----------------------------------------------------------------------------------*/
+/* Notice that the project is not maintained anymore
+/*-----------------------------------------------------------------------------------*/
+$archive-background: lighten($einundleipzig_yellow, 42%);
+
+.archive-notice {
+  padding: 0.7em 0;
+  border-bottom: 1px solid $einundleipzig_yellow-dark;
+  background: $archive-background;
+  color: #333;
+  font-family: $font-stack-sans;
+  font-size: $font-size-small;
+  line-height: 1.4;
+  text-align: center;
+
+  a {
+    color: $einundleipzig_cyan-dark;
+    text-decoration: underline;
+    white-space: nowrap;
+  }
+}
+
+.archive-box {
+  margin: 1.5em 0 2.5em;
+  padding: 1em 1.5em;
+  border-left: 4px solid $einundleipzig_yellow-dark;
+  background: $archive-background;
+
+  h2 {
+    margin-top: 0;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}

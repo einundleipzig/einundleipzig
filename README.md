@@ -1,5 +1,10 @@
 # einundleipzig
 
+> **Archiv:** Das Projekt wird seit Mitte 2015 nicht mehr weitergeführt (letzter Blogbeitrag: 26. Mai 2015). Die Website
+> und dieses Repository bleiben als Dokumentation der Debatte um Gentrifizierung in Leipzig bis 2015 bestehen. Inhalte
+> und Daten haben den Stand von damals und werden nicht aktualisiert. Fehlerberichte und Pull Requests können
+> unbeantwortet bleiben.
+
 ## Was ist einundleipzig?
 
 einundleipzig versteht sich als lokales Projekt in Leipzig, das klassischen
