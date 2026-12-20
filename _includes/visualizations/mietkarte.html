@@ -1,8 +1,6 @@
 <link type="text/css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css">
 
-<script>
-	L_PREFER_CANVAS = true;
-</script>
+<script src="https://cdn.jsdelivr.net/npm/d3-queue@3.0.7/build/d3-queue.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.js"></script>
 <style type="text/css">
 #mietkarte_legend {
@@ -24,24 +22,22 @@
 
 <script type="text/javascript">
 	{% if include.schleussig %}
-	var map_mietkarte = L.map('map_mietkarte').setView([51.319444, 12.343056], 14);
+	var map_mietkarte = L.map('map_mietkarte', {preferCanvas: true}).setView([51.319444, 12.343056], 14);
 	{% else %}
-	var map_mietkarte = L.map('map_mietkarte').setView([51.340333333333, 12.37475113], 12);
+	var map_mietkarte = L.map('map_mietkarte', {preferCanvas: true}).setView([51.340333333333, 12.37475113], 12);
 	{% endif %}
 
 	map_mietkarte.scrollWheelZoom.disable();
 
-	mapLink =
-		'<a href="https://openstreetmap.org">OpenStreetMap</a>';
-		L.tileLayer(
-		'//server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}.jpg', {
-		attribution: '&copy; ' + mapLink + ' Contributors',
-		maxZoom: 18,
-		}).addTo(map_mietkarte);
+	L.tileLayer(
+		'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}.jpg', {
+		attribution: 'Tiles &copy; <a href="https://www.esri.com">Esri</a> &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors, and the GIS User Community',
+		maxZoom: 18
+	}).addTo(map_mietkarte);
 
 	// Layer initialisieren
-	var neuvermietungen = new L.LayerGroup;
-	var bestandsmieten = new L.LayerGroup;
+	var neuvermietungen = L.layerGroup();
+	var bestandsmieten = L.layerGroup();
 
 	// define colors (colorbrewer)
 	var mietkarte_colors = d3.scale.quantize()
@@ -51,119 +47,64 @@
 	var mietkarte_legend = d3.select('#mietkarte_legend')
 		.append('ul')
 		.attr('class', 'list-inline');
-	d3.csv("{% asset mietkarte/neuvermietungen.csv @path %}", function(collection) {
 
-		// Color Domain
-		mietkarte_colors.domain([
-			d3.min(d3.values(collection), function(d) { return +d['europrom2']; }),
-			d3.max(d3.values(collection), function(d) { return +d['europrom2']; })
-		]);
-
-		/* Add a LatLng object to each item in the dataset */
+	/**
+	 * Fuegt jeden Datenpunkt als Kreis mit Popup zu einem Layer hinzu
+	 *
+	 * @param {array} collection Zeilen der CSV-Datei
+	 * @param {L.LayerGroup} layer Ziel-Layer
+	 * @param {number} fillOpacity Deckkraft der Kreise
+	 */
+	function mietkarte_addPoints(collection, layer, fillOpacity) {
 		collection.forEach(function(d) {
-			d.color = mietkarte_colors(d.europrom2);
-
-			var circleLocation = new L.LatLng(d.lat, d.lon),
-				circleOptions = {
-					stroke: false,
-					color: 'transparent'
-				},
-				markerOptions = {
-					stroke: true,
-					color: 'black',
-					weight: 1,
-					opacity: 1,
-					fillColor: d.color,
-					fillOpacity: 0.9
-				};
-
-
-			var circle = new L.Circle(circleLocation, 15, circleOptions),
-				circleMarker = new L.CircleMarker(circleLocation, markerOptions);
-
-			circleMarker.setRadius(5);
-
-			circle.bindPopup('<em>Erhobene Fläche:</em> ' + d.flaeche + 'm² <br> <em>Euro pro m² (Kaltmiete):</em> ' +  d3.format(".2f")(d.europrom2));
-
-			neuvermietungen.addLayer(circle).addLayer(circleMarker);
-		});
-
-		// Legend
-		var mietkarte_keys = mietkarte_legend.selectAll('li.key')
-			.data(mietkarte_colors.range());
-
-		mietkarte_keys.enter().append('li')
-			.attr('class', 'key')
-			.style('border-top-color', String)
-			.text(function(d) {
-				var mietkarte_r = mietkarte_colors.invertExtent(d);
-
-				// Round Number
-				return d3.format(".1f")(mietkarte_r[0]) + "0€";
-			});
-		});
-
-	d3.csv("{% asset mietkarte/bestandsmieten.csv @path %}", function(collection) {
-
-		/* Add a LatLng object to each item in the dataset */
-		collection.forEach(function(d) {
-			d.color = mietkarte_colors(d.europrom2);
-
-			var circleLocation = new L.LatLng(d.lat, d.lon),
-				circleOptions = {
-					stroke: false,
-					color: 'transparent'
-			},
-			markerOptions = {
+			var circleMarker = L.circleMarker([+d.lat, +d.lon], {
+				radius: 5,
 				stroke: true,
 				color: 'black',
 				weight: 1,
 				opacity: 1,
-				fillColor: d.color,
-				fillOpacity: 0.8
-			};
+				fillColor: mietkarte_colors(+d.europrom2),
+				fillOpacity: fillOpacity
+			});
 
+			circleMarker.bindPopup('<em>Erhobene Fläche:</em> ' + d.flaeche + 'm² <br> <em>Euro pro m² (Kaltmiete):</em> ' +  d3.format(".2f")(d.europrom2));
 
-			var circle = new L.Circle(circleLocation, 15, circleOptions),
-				circleMarker = new L.CircleMarker(circleLocation, markerOptions);
-
-			circleMarker.setRadius(5);
-
-			circle.bindPopup('<em>Erhobene Fläche:</em> ' + d.flaeche + 'm² <br> <em>Euro pro m² (Kaltmiete):</em> ' +  d3.format(".2f")(d.europrom2));
-
-			bestandsmieten.addLayer(circle).addLayer(circleMarker);
-		})
-	});
+			layer.addLayer(circleMarker);
+		});
+	}
 
 	// Standardansicht der Karte: Alle Infos auf einmal anzeigen
-	// Neuvermietungen zur Karte hinzufügen
 	map_mietkarte.addLayer(neuvermietungen);
 	map_mietkarte.addLayer(bestandsmieten);
 
+	// Both files share one color scale, so it must be set before either is drawn
+	d3.queue()
+		.defer(d3.csv, "{% asset mietkarte/neuvermietungen.csv @path %}")
+		.defer(d3.csv, "{% asset mietkarte/bestandsmieten.csv @path %}")
+		.await(function(error, neuvermietungen_data, bestandsmieten_data) {
+			if (error) {
+				console.error('Mietkarte: Daten konnten nicht geladen werden', error);
+				return;
+			}
 
-	// Button toggles
-	d3.select("#neuvermietungen").on("click", function(){
-		$(this).toggleClass("active");
+			// Color Domain (Neuvermietungen, die Legende gilt fuer beide Layer)
+			mietkarte_colors.domain(d3.extent(neuvermietungen_data, function(d) { return +d.europrom2; }));
 
-		if ($(this).hasClass( "active" )) {
-			map_mietkarte.addLayer(neuvermietungen);
-		}
-		else
-		{
-			map_mietkarte.removeLayer(neuvermietungen);
-		}
-	});
+			mietkarte_addPoints(neuvermietungen_data, neuvermietungen, 0.9);
+			mietkarte_addPoints(bestandsmieten_data, bestandsmieten, 0.8);
 
-	d3.select("#bestandsmieten").on("click", function(){
-		$(this).toggleClass("active");
+			// Legend
+			mietkarte_legend.selectAll('li.key')
+				.data(mietkarte_colors.range())
+				.enter().append('li')
+				.attr('class', 'key')
+				.style('border-top-color', String)
+				.text(function(d) {
+					var mietkarte_r = mietkarte_colors.invertExtent(d);
 
-		if ($(this).hasClass( "active" )) {
-			map_mietkarte.addLayer(bestandsmieten);
-		}
-		else
-		{
-			map_mietkarte.removeLayer(bestandsmieten);
-		}
-	});
+					// Round Number
+					return d3.format(".1f")(mietkarte_r[0]) + "0€";
+				});
+		});
 
 </script>
