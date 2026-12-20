@@ -1,3 +1,7 @@
+{% unless include.iframe or videojs_css_included %}
+<link type="text/css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/video.js@8.24.2/dist/video-js.min.css">
+{% assign videojs_css_included = true %}
+{% endunless %}
 <div class="videocontent fade-in-element">
   <video id="{{ include.id }}" class="video-js vjs-big-play-centered" controls preload="none"
          poster="{% asset {{include.poster}} @path %}"

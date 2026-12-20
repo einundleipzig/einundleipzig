@@ -1,0 +1,9 @@
+{% comment %}
+  c3 charts (needs d3). Include this above the first c3.generate() call; it loads only once per page.
+{% endcomment %}
+{% unless c3_included %}
+{% include d3.html %}
+<link type="text/css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/c3@0.4.22/c3.min.css">
+<script src="https://cdn.jsdelivr.net/npm/c3@0.4.22/c3.min.js"></script>
+{% assign c3_included = true %}
+{% endunless %}
