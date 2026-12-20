@@ -18,7 +18,7 @@
 <meta property="og:description"
       content="{% if page.description %}{{ page.description }}{% else %} {{ site.description }} {% endif %}" />
 <meta property="og:image" name="facebook"
-      content="http://www.einundleipzig.de{% if page.image %}{{ page.image }}{% else %}{% asset einundleipzigfacebook.jpg @path %}{% endif %}" />
+      content="{{ site.url }}{% if page.image %}{% asset {{ page.image }} @path %}{% else %}{% asset einundleipzigfacebook.jpg @path %}{% endif %}" />
 <meta property="og:locale" content="de_DE" />
 
 <!-- Twitter Card Tags -->
@@ -28,7 +28,7 @@
 <meta name="twitter:description"
       content="{% if page.description %}{{ page.description }}{% else %} {{ site.description }} {% endif %}" />
 <meta name="twitter:image"
-      content="http://www.einundleipzig.de{% if page.image %}{{ page.image }}{% else %}{% asset einundleipzigtwitter.jpg @path %}{% endif %}" />
+      content="{{ site.url }}{% if page.image %}{% asset {{ page.image }} @path %}{% else %}{% asset einundleipzigtwitter.jpg @path %}{% endif %}" />
 
 <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
 
