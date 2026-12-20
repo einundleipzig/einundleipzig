@@ -28,7 +28,6 @@ einundleipzig basiert auf folgenden Open Source Projekten:
 * [jquery]
 * [jquery Quicksand] - Reorder and filter items with a nice shuffling animation
 * [d3-queue.js]
-* [underscore.js]
 * [OpenStreetMap]
 * [leaflet]
 * [video.js] - HTML5 Video Player
@@ -43,8 +42,8 @@ einundleipzig basiert auf folgenden Open Source Projekten:
 * [bourbon] in Verbindung mit [bitters] - Eine SASS Mixin Bibliothek
 * [font awesome] - Nice Icons
 
-Visualisierungen liegen im Ordner `_includes/visualizations/`,
-Daten liegen im Ordner `_assets/visualizations/`
+Visualisierungen bestehen aus einem Include in `_includes/visualizations/` (Markup und
+Styles) und einem Skript in `_assets/js/`, Daten liegen im Ordner `_assets/visualizations/`
 
 ## Lokal entwickeln
 
@@ -87,5 +86,4 @@ diese URL, `_plugins/assets.rb` kopiert die Datei dann in die Seite.
 [font awesome]: http://fortawesome.github.io/Font-Awesome/
 [leaflet]: http://leafletjs.com/
 [timeline.js]: http://timeline.knightlab.com/
-[underscore.js]: http://underscorejs.org/
 [d3-queue.js]: https://github.com/mbostock/queue
