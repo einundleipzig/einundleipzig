@@ -4,10 +4,13 @@
 
 node_modules
 
+# Bundler
+.bundle
+vendor/bundle
+
 # Jekyll
 .jekyll-cache
 _site
 _sass/bourbon
 _sass/bourbon-bitters
 .sass-cache
-.asset-cache
