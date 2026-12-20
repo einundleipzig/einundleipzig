@@ -2,6 +2,7 @@ exclude:
   - "*.iml"
   - "LICENSE"
   - "package.json"
+  - "eslint.config.js"
   - "Gemfile"
   - "Rakefile"
   - "README.md"

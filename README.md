@@ -58,6 +58,10 @@ und baut die Seite nach `_site/`. Die GitHub Actions in `.github/workflows`
 verwenden denselben Befehl. `bundle exec rake serve` startet die Seite stattdessen
 lokal unter http://localhost:4000.
 
+Die JavaScript-Dateien in `_assets/js/` prüft `yarn lint` mit [ESLint]
+(nach `yarn install`, das `rake build` ebenfalls ausführt). Die GitHub Actions
+führen die Prüfung ebenfalls aus.
+
 Bilder, Videos, Schriften und Daten liegen in `_assets/` und werden unter
 `/assets/` ausgeliefert, also zum Beispiel `_assets/pages/index/header.jpg` als
 `/assets/index/header.jpg`. In Templates liefert `{% asset index/header.jpg @path %}`
@@ -69,6 +73,7 @@ diese URL, `_plugins/assets.rb` kopiert die Datei dann in die Seite.
 * Bei technischen Anmerkungen (Bug Reports etc.) bitte bei allef@posteo.de melden.
 
 [yarn]: https://yarnpkg.com
+[ESLint]: https://eslint.org
 [GNU GPL]: http://www.gnu.org/copyleft/gpl.html
 [CC0 1.0]: http://creativecommons.org/publicdomain/zero/1.0/deed.de
 [Creative Commons BY-NC-SA 4.0]: http://creativecommons.org/licenses/by-nc-sa/4.0/

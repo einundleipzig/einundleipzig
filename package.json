@@ -8,12 +8,18 @@
     "email": "allef@posteo.de"
   },
   "private": true,
+  "scripts": {
+    "lint": "eslint _assets/js"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/einundleipzig/einundleipzig"
   },
   "devDependencies": {
+    "@eslint/js": "9.39.5",
     "bootstrap-sass": "3.4.1",
-    "font-awesome": "4.7.0"
+    "eslint": "9.39.5",
+    "font-awesome": "4.7.0",
+    "globals": "17.15.0"
   }
 }
