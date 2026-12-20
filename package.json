@@ -16,7 +16,7 @@
     "url": "https://github.com/einundleipzig/einundleipzig"
   },
   "devDependencies": {
-    "@eslint/js": "9.39.5",
+    "@eslint/js": "10.0.1",
     "bootstrap-sass": "3.4.1",
     "eslint": "9.39.5",
     "font-awesome": "4.7.0",
