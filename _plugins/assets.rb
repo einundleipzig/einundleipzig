@@ -1,17 +1,11 @@
-# Minimal replacement for jekyll-assets, which is unmaintained and breaks on
-# Ruby 3. The folders below _assets/ are merged into one namespace and served
-# from /assets/<path relative to its folder>, without fingerprinting:
+# Serves the folders below _assets/ as one namespace under /assets/, without
+# fingerprinting: _assets/pages/index/header.jpg becomes /assets/index/header.jpg.
+# Templates get the URL with {% asset index/header.jpg @path %}.
 #
-#   _assets/images/logo.png          -> /assets/logo.png
-#   _assets/pages/index/header.jpg   -> /assets/index/header.jpg
-#
-# Templates use {% asset index/header.jpg @path %} to get that URL (the
-# argument may contain Liquid such as {{ page.image }}).
-#
-# _assets/pages and _assets/posts are large, so only files that are referenced
-# are copied: by an asset tag, or by a url("/assets/...") in _sass. The other
-# folders are small and are copied completely, because their files are also
-# reached by plain paths (fonts from Sass, CSV files built in JavaScript).
+# _assets/pages and _assets/posts are large, so only files referenced by an
+# asset tag or by a url("/assets/...") in _sass are copied. The other folders
+# are copied completely, since fonts and CSV files are also reached by paths
+# that are built in Sass and JavaScript.
 module Jekyll
   module Assets
     ROOT = '_assets'.freeze
@@ -20,7 +14,6 @@ module Jekyll
 
     class Error < StandardError; end
 
-    # Copies a file from _assets/<folder>/<dir>/<name> to assets/<dir>/<name>.
     class File < Jekyll::StaticFile
       def initialize(site, folder, dir, name)
         super(site, site.source, ::File.join(ROOT, folder, dir), name)
@@ -44,7 +37,6 @@ module Jekyll
         "#{site.config['baseurl']}/assets/#{name}"
       end
 
-      # Adds the file with the given /assets/-relative name to the site.
       def register(site, name)
         folders = (EAGER + LAZY).select { |f| ::File.file?(source(site, f, name)) }
         raise Error, "asset not found: #{name}" if folders.empty?
@@ -98,7 +90,6 @@ module Jekyll
           end
         end
 
-        # files that are only referenced from stylesheets
         Dir.glob(site.in_source_dir('_sass', '**', '*.scss')).sort.each do |scss|
           ::File.read(scss).scan(%r{url\(\s*["']?/assets/([^"')?#]+)}) do |(name)|
             Assets.register(site, name)
