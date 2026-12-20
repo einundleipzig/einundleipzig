@@ -38,12 +38,12 @@
 
 <!-- Custom CSS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap-sass@3.4.1/assets/javascripts/bootstrap.min.js"></script>
-{% asset einundleipzig.css %}
+<link type="text/css" rel="stylesheet" href="{{ site.baseurl }}/assets/einundleipzig.css">
 
 <!-- ekko-lightbox -->
 <link type="text/css" rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/ekko-lightbox@3.3.0/dist/ekko-lightbox.min.css">
-{% asset ekko-lightbox-dark.css %}
+<link type="text/css" rel="stylesheet" href="{{ site.baseurl }}/assets/ekko-lightbox-dark.css">
 
 {% for script in page.scripts %}
   {% if script == 'video.js' %}

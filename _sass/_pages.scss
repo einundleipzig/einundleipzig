@@ -229,7 +229,7 @@ video#bgvid {
   width: auto;
   height: auto;
   z-index: -100;
-  background: asset_url("index/header.jpg") no-repeat bottom center scroll;
+  background: url("/assets/index/header.jpg") no-repeat bottom center scroll;
   background-size: auto;
 
   @media(max-width: $screen-xs-max) {
@@ -241,10 +241,10 @@ video#bgvid {
 /* Was ist Gentrifizierung: Flipcards
 /*-----------------------------------------------------------------------------------*/
 #karten {
-  background: asset_url("was-ist-gentrifizierung/diagramm.jpg");
+  background: url("/assets/was-ist-gentrifizierung/diagramm.jpg");
 
   @media(max-width: $screen-md-max) {
-    background: asset_url("was-ist-gentrifizierung/diagramm-md.jpg");
+    background: url("/assets/was-ist-gentrifizierung/diagramm-md.jpg");
   }
 
   @media(max-width: $screen-sm-max) {

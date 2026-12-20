@@ -49,8 +49,8 @@ $icon-font-path: "bootstrap/";
 @import 'bourbon/bourbon/bourbon';
 @import 'bourbon-bitters/base/base';
 
-$fa-font-path: "font-awesome/";
-@import "font-awesome";
+$fa-font-path: "font-awesome";
+@import "../node_modules/font-awesome/scss/font-awesome";
 
 @import 'general';
 @import 'navigation';

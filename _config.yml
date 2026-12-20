@@ -28,26 +28,9 @@ description: einundleipzig -  Leipzigs Stadtentwicklung ist das Thema&#58; Einfa
 paginate: 5
 paginate_path: "blog/page:num"
 
-# asset setup
-assets:
-  sources:
-    - _sass
-    - _assets/posts
-    - _assets/pages
-    - _assets/visualizations
-  raw_precompile: # this is a hacky workaround due to limitations of jekyll-assets
-    - src: umzugsmatrix/*.csv
-      dst: umzugsmatrix
-    - src: font-awesome/*
-      dst: font-awesome
-    - src: bootstrap/*
-      dst: bootstrap
-  autoprefixer:
-    browsers:
-      - "last 2 versions"
-
 sass:
   sass_dir: _sass
+  style: compressed
 
 # Menu items
 menu:
