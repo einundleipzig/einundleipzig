@@ -8,7 +8,8 @@ $(function() {
       target = target.length ? target : $('[name=' + this.hash.slice(1) +']');
       if (target.length) {
         $('html,body').animate({
-          scrollTop: target.offset().top
+          // leave room for the fixed navbar
+          scrollTop: target.offset().top - $('.navbar-fixed-top').outerHeight() - 20
         }, 1000);
         return false;
       }
