@@ -56,3 +56,14 @@
     opacity: 0.9;
     text-shadow: none;
 }
+/* Fit large images into the viewport instead of using their natural size */
+.ekko-lightbox .modal-dialog {
+    max-width: 100%;
+}
+.ekko-lightbox .ekko-lightbox-item img {
+    display: block;
+    margin: 0 auto;
+    width: auto;
+    max-width: 100%;
+    max-height: calc(100vh - 140px);
+}
