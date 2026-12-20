@@ -1,5 +1,5 @@
-<script src="https://cdn.jsdelivr.net/npm/d3-queue@2.0.0/build/d3-queue.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/underscore@1.9.1/underscore-min.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-queue@3.0.7/build/d3-queue.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/underscore@1.13.8/underscore-min.js"></script>
 
 <style type="text/css">
 path.ortsteil {
@@ -83,7 +83,7 @@ var bevoelkerungsentwicklung_tooltip = d3.select("body").append("div")
 	.style("opacity", 0);
 
 // queue and render
-d3_queue.queue()
+d3.queue()
 	.defer(d3.json, bevoelkerungsentwicklung_urls.ot)
 	.defer(d3.csv, bevoelkerungsentwicklung_urls.data)
 	.await(bevoelkerungsentwicklung_render);

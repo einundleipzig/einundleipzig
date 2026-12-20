@@ -36,26 +36,16 @@
       href="https://cdn.jsdelivr.net/npm/video.js@4.8.5/dist/video-js/video-js.min.css">
 <link type="text/css" rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/videojs-sublime-skin@1.0.3/dist/videojs-sublime-skin.min.css">
-<script src="https://cdn.jsdelivr.net/npm/jquery@1.12.0/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
 
 <!-- Custom CSS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap-sass@3.4.1/assets/javascripts/bootstrap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap-sass@3.4.3/assets/javascripts/bootstrap.min.js"></script>
 <link type="text/css" rel="stylesheet" href="{{ site.baseurl }}/assets/einundleipzig.css">
 
 <!-- ekko-lightbox -->
 <link type="text/css" rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/ekko-lightbox@3.3.0/dist/ekko-lightbox.min.css">
 <link type="text/css" rel="stylesheet" href="{{ site.baseurl }}/assets/ekko-lightbox-dark.css">
-
-{% for script in page.scripts %}
-  {% if script == 'video.js' %}
-    <!-- video.js - has to be loaded in head of page due to performance -->
-    <script src="https://cdn.jsdelivr.net/npm/video.js@4.8.5/dist/video-js/video.min.js"></script>
-    <script>
-      videojs.options.flash.swf = "https://cdn.jsdelivr.net/npm/videojs-swf@4.4.5/dist/video-js.swf"
-    </script>
-    {% endif %}
-{% endfor %}
 
 <!-- d3js JavaScript - has to be loaded in head of page -->
 <script src="https://cdn.jsdelivr.net/npm/d3@3.5.14/d3.min.js"></script>
