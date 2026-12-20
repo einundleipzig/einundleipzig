@@ -5,6 +5,9 @@ updates:
   schedule:
     interval: weekly
   open-pull-requests-limit: 10
+  ignore:
+  - dependency-name: bootstrap-sass
+    versions: [">= 3.4.2"]
 - package-ecosystem: bundler
   directory: "/"
   schedule:
