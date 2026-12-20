@@ -87,11 +87,13 @@
 
 
   <script type="text/javascript">
-    onload = function() {
-      var $ = function(id) { return document.getElementById(id); };
-      $('slider').oninput = function() { $('range').innerHTML = this.value; };
-      $('slider').oninput();
-    };
+    (function() {
+      var slider = document.getElementById('slider');
+      var label = document.getElementById('range');
+      var showYear = function() { label.textContent = slider.value; };
+      slider.addEventListener('input', showYear);
+      showYear();
+    })();
   </script>
 
 </div>
@@ -602,7 +604,8 @@
 
   d3.select('#slider').on('change', function change() {
 
-    var year = this.value;
+    // assign the global, so the sent/received buttons keep the selected year
+    year = this.value;
 
     d3.queue()
       .defer(prepareData, year)
