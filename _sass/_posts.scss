@@ -3,9 +3,8 @@
 /*-----------------------------------------------------------------------------------*/
 
 article.post {
-  @include make-md-column(9);
-
   @include make-xs-column(12);
+  @include make-md-column(9);
 
   margin-bottom: 35px;
 

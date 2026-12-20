@@ -5,7 +5,7 @@ Encoding.default_internal = Encoding::UTF_8
 
 gem "bitters", "1.2.0"
 gem "bourbon", "4.3.4"
-gem "jekyll", "~> 3.9"
+gem "jekyll", "~> 4.3"
 gem "kramdown-parser-gfm"
 gem "rake"
 
