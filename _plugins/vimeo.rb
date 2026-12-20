@@ -9,7 +9,7 @@ module Jekyll
     end
 
     def render(context)
-      %(<div class="vimeo-embed"><iframe width="100%" height="100%" src="http://player.vimeo.com/video/#{@id}" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe></div>)
+      %(<div class="vimeo-embed"><iframe width="100%" height="100%" src="https://player.vimeo.com/video/#{@id}" frameborder="0" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>)
     end
   end
 end
