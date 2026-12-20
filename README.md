@@ -55,7 +55,8 @@ Voraussetzungen sind Ruby (Version siehe `.ruby-version`) mit bundler sowie [yar
 
 `rake build` installiert die JavaScript-Abhängigkeiten sowie Bourbon und Bitters
 und baut die Seite nach `_site/`. Die GitHub Actions in `.github/workflows`
-verwenden denselben Befehl.
+verwenden denselben Befehl. `bundle exec rake serve` startet die Seite stattdessen
+lokal unter http://localhost:4000.
 
 Bilder, Videos, Schriften und Daten liegen in `_assets/` und werden unter
 `/assets/` ausgeliefert, also zum Beispiel `_assets/pages/index/header.jpg` als
