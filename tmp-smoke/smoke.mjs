@@ -3,7 +3,7 @@ import { mkdirSync } from 'fs';
 
 const base = 'http://localhost:8080';
 const pages = ['/', '/was-ist-gentrifizierung/', '/gentrifizierung-in-leipzig/', '/holbeinstrasse/',
-  '/gruenau/', '/gruenau/wgz.html', '/buelowviertel/', '/krochsiedlung/'];
+  '/gruenau/', '/gruenau/wgz/', '/buelowviertel/', '/krochsiedlung/'];
 mkdirSync('screens', { recursive: true });
 const browser = await chromium.launch();
 
@@ -35,13 +35,14 @@ for (const path of pages) {
       await player.scrollIntoViewIfNeeded();
       await page.waitForTimeout(500);
       const slug = path.replace(/\W+/g, '_') || 'home';
-      await player.screenshot({ path: `screens/${slug}-before.png` });
+      await page.screenshot({ path: `screens/${slug}-before.png` });
       await player.locator('.vjs-big-play-button').click({ timeout: 5000 }).catch((e) => { result.clickError = e.message.split('\n')[0]; });
       result.plays = await page.waitForFunction(() => {
         const v = document.querySelector('.video-js video');
         return v && v.currentTime > 0.3;
       }, null, { timeout: 15000 }).then(() => true, () => false);
-      await player.screenshot({ path: `screens/${slug}-playing.png` });
+      await page.waitForTimeout(1500);
+      await page.screenshot({ path: `screens/${slug}-playing.png` });
     }
   } catch (e) {
     result.navigationError = e.message.split('\n')[0];
