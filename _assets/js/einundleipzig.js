@@ -67,10 +67,21 @@ $('#sidebaraffix').affix({
 $(document).ready(function(){
 
   $('.flip').click(function(){
-    $(this).parents('.card').toggleClass('flipped');
+    var card = $(this).parents('.card');
+    card.toggleClass('flipped');
+    // a video on the hidden side must not keep playing
+    card.find('video').each(function() { this.pause(); });
   });
 
 });
+
+// ------------------------------------------------------------------------
+// Only one video plays at a time
+// ------------------------------------------------------------------------
+// media events don't bubble, so listen in the capture phase
+document.addEventListener('play', function(event) {
+  $('video').not(event.target).each(function() { this.pause(); });
+}, true);
 
 // ------------------------------------------------------------------------
 // Background infos
