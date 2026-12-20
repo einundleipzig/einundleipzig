@@ -44,13 +44,30 @@ einundleipzig basiert auf folgenden Open Source Projekten:
 * [font awesome] - Nice Icons
 
 Visualisierungen liegen im Ordner `_includes/visualizations/`,
-Daten liegen im Ordner `assets/visualizations/`
+Daten liegen im Ordner `_assets/visualizations/`
+
+## Lokal entwickeln
+
+Voraussetzungen sind Ruby (Version siehe `.ruby-version`) mit bundler sowie [yarn].
+
+    bundle install
+    bundle exec rake build
+
+`rake build` installiert die JavaScript-Abhängigkeiten sowie Bourbon und Bitters
+und baut die Seite nach `_site/`. Die GitHub Actions in `.github/workflows`
+verwenden denselben Befehl.
+
+Bilder, Videos, Schriften und Daten liegen in `_assets/` und werden unter
+`/assets/` ausgeliefert, also zum Beispiel `_assets/pages/index/header.jpg` als
+`/assets/index/header.jpg`. In Templates liefert `{% asset index/header.jpg @path %}`
+diese URL, `_plugins/assets.rb` kopiert die Datei dann in die Seite.
 
 ## Kontakt
 
 * Bei inhaltlichen Anmerkungen wenden Sie sich bitte an allef@posteo.de
 * Bei technischen Anmerkungen (Bug Reports etc.) bitte bei allef@posteo.de melden.
 
+[yarn]: https://yarnpkg.com
 [GNU GPL]: http://www.gnu.org/copyleft/gpl.html
 [CC0 1.0]: http://creativecommons.org/publicdomain/zero/1.0/deed.de
 [Creative Commons BY-NC-SA 4.0]: http://creativecommons.org/licenses/by-nc-sa/4.0/
