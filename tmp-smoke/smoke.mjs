@@ -16,7 +16,8 @@ for (const path of pages) {
 
   let result;
   try {
-    await page.goto(base + path, { waitUntil: 'networkidle', timeout: 90000 });
+    await page.goto(base + path, { waitUntil: path === '/' ? 'load' : 'networkidle', timeout: 90000 });
+    if (path === '/') await page.waitForTimeout(3000);
     result = await page.evaluate(() => ({
       jquery: window.jQuery && jQuery.fn.jquery,
       quicksand: !!(window.jQuery && jQuery.fn.quicksand),
