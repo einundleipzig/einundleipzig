@@ -1,0 +1,43 @@
+name: TEMP browser smoke test
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        which: [main, pr]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: tools
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ matrix.which == 'main' && 'main' || github.sha }}
+          path: site
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          bundler-cache: true
+          working-directory: site
+      - name: Build
+        working-directory: site
+        run: bundle exec rake build
+        env:
+          JEKYLL_ENV: production
+      - name: Serve
+        run: python3 -m http.server 8080 --directory site/_site > /dev/null 2>&1 &
+      - name: Install Playwright
+        working-directory: tools/tmp-smoke
+        run: |
+          npm init -y > /dev/null
+          npm install playwright@1.66.1 > /dev/null
+          npx playwright install --with-deps chromium > /dev/null
+      - name: Smoke test
+        working-directory: tools/tmp-smoke
+        run: node smoke.mjs

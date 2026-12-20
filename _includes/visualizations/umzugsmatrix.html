@@ -1,4 +1,4 @@
-<script src="https://cdn.jsdelivr.net/npm/d3-queue@2.0.0/build/d3-queue.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-queue@3.0.7/build/d3-queue.min.js"></script>
 <style>
   input[type=range] {
     background-color: #fff;
@@ -233,7 +233,7 @@
     });
   }
 
-  d3_queue.queue()
+  d3.queue()
     .defer(prepareData, year)
     .await(updateChords);
 
@@ -581,7 +581,7 @@
 
     mode = 'sent';
 
-    d3_queue.queue()
+    d3.queue()
       .defer(prepareData, year)
       .await(updateChords);
 
@@ -595,7 +595,7 @@
 
     mode = 'received';
 
-    d3_queue.queue()
+    d3.queue()
       .defer(prepareData, year)
       .await(updateChords);
   });
@@ -604,7 +604,7 @@
 
     var year = this.value;
 
-    d3_queue.queue()
+    d3.queue()
       .defer(prepareData, year)
       .await(updateChords);
   });
