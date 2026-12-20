@@ -44,7 +44,6 @@ einundleipzig basiert auf folgenden Open Source Projekten:
 
 **CSS:**
 * [bootstrap] - CSS Framework
-* [bourbon] in Verbindung mit [bitters] - Eine SASS Mixin Bibliothek
 * [font awesome] - Nice Icons
 
 Visualisierungen bestehen aus einem Include in `_includes/visualizations/` (Markup und
@@ -92,8 +91,6 @@ diese URL, `_plugins/assets.rb` kopiert die Datei dann in die Seite.
 [OpenStreetMap]: http://www.openstreetmap.org/
 [video.js]: http://www.videojs.com/
 [bootstrap]: http://www.getbootstrap.com
-[bourbon]: http://bourbon.io
-[bitters]: http://bitters.bourbon.io/
 [d3.js]: http://d3js.org
 [c3.js]: http://c3js.org
 [impress.js]: http://bartaz.github.io/impress.js

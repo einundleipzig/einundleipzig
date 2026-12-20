@@ -46,12 +46,10 @@ $grid-float-breakpoint: 992px;
 $icon-font-path: "bootstrap/";
 @import '../node_modules/bootstrap-sass/assets/stylesheets/bootstrap';
 
-@import 'bourbon/bourbon/bourbon';
-@import 'bourbon-bitters/base/base';
-
 $fa-font-path: "font-awesome";
 @import "../node_modules/font-awesome/scss/font-awesome";
 
+@import 'base';
 @import 'general';
 @import 'navigation';
 @import 'sidenav';
