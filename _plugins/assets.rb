@@ -23,6 +23,11 @@ module Jekyll
       def destination_rel_dir
         @out_dir
       end
+
+      # Jekyll 4 derives the output path from the source path, not from destination_rel_dir.
+      def destination(dest)
+        @site.in_dest_dir(dest, destination_rel_dir, name)
+      end
     end
 
     @registered = {}

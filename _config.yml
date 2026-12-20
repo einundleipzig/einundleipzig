@@ -31,6 +31,7 @@ paginate_path: "blog/page:num"
 sass:
   sass_dir: _sass
   style: compressed
+  quiet_deps: true
 
 # Menu items
 menu:
