@@ -12,7 +12,6 @@ exclude:
 
 # Build settings
 markdown: kramdown
-highlighter: pygments
 
 # Permalinks
 permalink:	/blog/:title/
