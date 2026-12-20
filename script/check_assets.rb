@@ -1,6 +1,7 @@
 #!/usr/bin/env ruby
 # Fails if the built site references an asset that was not written to _site.
-# Checks src/href/poster attributes in HTML and url() in HTML and CSS.
+# Checks /assets/ references in src/href/poster attributes and url() in HTML,
+# and every url() in CSS (relative ones are resolved against the CSS file).
 # Usage: ruby script/check_assets.rb [_site]
 require 'uri'
 
@@ -20,10 +21,11 @@ Dir.glob(File.join(site, '**', '*.{html,css}')).sort.each do |file|
     ref = Regexp.last_match.captures.compact.first.strip
     next if ref.empty? || ref =~ %r{\A(?:[a-z][a-z0-9+.-]*:|//|\{|<)}i
 
-    # root-relative paths start at the site, others at the referencing file
-    base = ref.start_with?('/') ? site : File.dirname(file)
-    target = File.expand_path(URI.decode_www_form_component(ref.tr('+', "\0")).tr("\0", '+'), base)
-    target = File.join(target, 'index.html') if File.directory?(target)
+    # links to pages are not our business, only assets are
+    next unless file.end_with?('.css') || ref.start_with?('/assets/')
+
+    path = URI::DEFAULT_PARSER.unescape(ref)
+    target = File.expand_path(path.start_with?('/') ? File.join(site, path) : File.join(File.dirname(file), path))
     checked += 1
     missing[ref] << file.sub("#{site}/", '') unless File.exist?(target)
   end
