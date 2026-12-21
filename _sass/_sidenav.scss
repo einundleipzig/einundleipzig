@@ -1,6 +1,10 @@
 /*-----------------------------------------------------------------------------------*/
 /* Sidebar navigation
 /*-----------------------------------------------------------------------------------*/
+$sidenav-width: 40px;
+$sidenav-gap: 10px;
+$sidenav-outside-min: $container-large-desktop + 2 * ($sidenav-width + $sidenav-gap + 10px);
+
 div#myScrollspy {
   ul {
     // bootstrap fix
@@ -8,9 +12,12 @@ div#myScrollspy {
     top: 0px;
     right: 15px;
 
-    // keep the nav next to the text instead of at the viewport edge
-    @media (min-width: $screen-lg-min) {
-      right: calc((100vw - #{$container-large-desktop}) / 2 + 15px);
+    // Wide screens: sit in the margin just right of the separating line
+    // (the right border of .row-main) instead of at the viewport edge. The
+    // collapsed nav is about $sidenav-width wide, so only do this once the
+    // margin beside the container is big enough to hold it.
+    @media (min-width: $sidenav-outside-min) {
+      right: calc((100vw - #{$container-large-desktop}) / 2 - #{$sidenav-width} - #{$sidenav-gap});
     }
 
     &.dotnav  {
