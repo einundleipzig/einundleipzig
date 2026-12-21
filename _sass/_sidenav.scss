@@ -2,13 +2,16 @@
 /* Sidebar navigation
 /*-----------------------------------------------------------------------------------*/
 div#myScrollspy {
-  margin-left: 900px;
-
   ul {
     // bootstrap fix
     position: fixed;
     top: 0px;
     right: 15px;
+
+    // keep the nav next to the text instead of at the viewport edge
+    @media (min-width: $screen-lg-min) {
+      right: calc((100vw - #{$container-large-desktop}) / 2 + 15px);
+    }
 
     &.dotnav  {
       padding: 0;
